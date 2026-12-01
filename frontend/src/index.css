@@ -1,9 +1,20 @@
+html {
+  background: #d0d0d0;
+}
 body {
   font-family: system-ui, sans-serif;
   margin: 2rem auto;
   max-width: 40rem;
   line-height: 1.4;
+  background: #d0d0d0;
+  color: #d00000;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
-h1 { font-size: 1.5rem; }
+h1 {
+  font-size: 2.2rem;
+  color: #d00000;
+}
 ul { padding-left: 1.2rem; }
 #error { color: #9b1c1c; }
+.group { color: #1a56db; }

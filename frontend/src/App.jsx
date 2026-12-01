@@ -40,7 +40,7 @@ export default function App() {
 
   return (
     <>
-      <h1>Groups</h1>
+      <h1>GROUPS</h1>
       <p id="error" hidden={!error}>
         {error}
       </p>
@@ -48,7 +48,7 @@ export default function App() {
         {rows?.length === 0 ? <li>No students</li> : null}
         {rows?.map((row, index) => (
           <li key={`${row.group}-${index}`}>
-            {row.name}, group {row.group}
+            {row.name}, <span className="group">GROUP {row.group}</span>
           </li>
         ))}
       </ul>
