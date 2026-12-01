@@ -1,5 +1,4 @@
-const namesList = document.querySelector("#names");
-const averagesList = document.querySelector("#averages");
+const list = document.querySelector("#assignments");
 const error = document.querySelector("#error");
 
 function showError(message) {
@@ -7,7 +6,7 @@ function showError(message) {
   error.textContent = message;
 }
 
-fetch("/api/class")
+fetch("/api/groups")
   .then((response) => {
     if (!response.ok) {
       throw new Error("Could not load class data");
@@ -15,21 +14,23 @@ fetch("/api/class")
     return response.json();
   })
   .then((data) => {
-    if (data.names.length === 0) {
+    const rows = [];
+    for (const group of data.groups) {
+      for (const name of group.members) {
+        rows.push({ name, group: group.group });
+      }
+    }
+    rows.sort((a, b) => a.group - b.group || a.name.localeCompare(b.name));
+    if (rows.length === 0) {
       const item = document.createElement("li");
       item.textContent = "No students";
-      namesList.append(item);
+      list.append(item);
+      return;
     }
-    for (const name of data.names) {
+    for (const row of rows) {
       const item = document.createElement("li");
-      item.textContent = name;
-      namesList.append(item);
-    }
-    for (const skill of data.averages) {
-      const item = document.createElement("li");
-      const value = skill.average === null ? "—" : skill.average.toFixed(2);
-      item.textContent = `${skill.label}: ${value}`;
-      averagesList.append(item);
+      item.textContent = `${row.name}, group ${row.group}`;
+      list.append(item);
     }
   })
   .catch((err) => {
