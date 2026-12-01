@@ -221,3 +221,6 @@ __marimo__/
 
 # Data sets
 *.csv
+
+node_modules/
+frontend/dist/

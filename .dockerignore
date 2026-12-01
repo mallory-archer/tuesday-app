@@ -6,3 +6,5 @@ venv
 __pycache__
 *.pyc
 class_dataset.csv
+node_modules
+frontend/dist

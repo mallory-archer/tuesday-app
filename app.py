@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 import psycopg2
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, send_from_directory
 
 ROOT = Path(__file__).resolve().parent
 ENV_PATH = ROOT / ".env"
@@ -24,7 +24,8 @@ SKILLS = (
 )
 N_GROUPS = 8
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=None)
+FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 
 def load_env(path: Path) -> None:
@@ -119,7 +120,12 @@ def query_groups():
 
 @app.get("/")
 def index():
-    return render_template("index.html")
+    return send_from_directory(FRONTEND_DIST, "index.html")
+
+
+@app.get("/assets/<path:filename>")
+def frontend_asset(filename):
+    return send_from_directory(FRONTEND_DIST / "assets", filename)
 
 
 @app.get("/api/class")
